@@ -13,6 +13,12 @@
 
 CodeSentinel is a multi-agent code intelligence system built using **TypeScript, LangChain, and LangGraph**. It ingests software repositories, constructs searchable code context, and orchestrates specialized AI agents to perform contextual code analysis.
 
+## Problem It Solves
+
+**Manual code reviews are time-consuming, difficult to scale, and often fragmented across multiple tools. Generic AI tools can also lack repository-level context, resulting in incomplete or less relevant code analysis.**
+
+**CodeSentinel tackles these challenges by combining hybrid code retrieval with specialized AI agents to automate code review, security analysis, dependency assessment, testing analysis, and repository understanding—all within a unified workflow.**
+
 ## Core Capabilities
 
 - **Multi-Agent Orchestration:** Five specialized agents for code review, security analysis, dependency analysis, testing, and repository understanding.
