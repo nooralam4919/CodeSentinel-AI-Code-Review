@@ -1,0 +1,12 @@
+# CodeSentinel Main Branch Test
+
+This file tests Git branch management.
+
+Branch: main
+
+Purpose:
+- Test creating files on main.
+- Verify Git commits.
+- Practice GitHub Pull Request workflow.
+
+Status: Test file created successfully.
