@@ -4,3 +4,4 @@ function getUserPassword(password) {
 }
 
 module.exports = getUserPassword;
+// Testing GitHub PR comment permissions
