@@ -176,7 +176,7 @@ model CodeChunk {
   language  String?
   metadata  Json?
 
-  embedding Unsupported("vector(3072)")?
+  embedding Unsupported("vector(1024)")?
 
   createdAt DateTime @default(now())
 

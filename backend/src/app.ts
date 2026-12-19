@@ -15,7 +15,13 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: "16kb" })); // data coming in json form frontend it could be anything
+// app.use(express.json({ limit: "16kb" })); // data coming in json form frontend it could be anything
+app.use(express.json({
+    limit: "10mb",
+    verify: (req, res, buf) => {
+        (req as any).rawBody = Buffer.from(buf);
+    },
+}));
 
 app.use( express.urlencoded({ extended: true, limit: "13kb", }) ); 
 // data coming in url form frontend it could be anything (obj inside obj)

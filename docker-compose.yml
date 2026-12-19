@@ -115,6 +115,7 @@ services:
 
     environment:
       PORT: 9000
+      JINA_API_KEY: ${JINA_API_KEY}
       GEMINI_API_KEY: ${GEMINI_API_KEY}
 
     depends_on:
