@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
 import SelectRepository from "../Repository/RepositoryDetails.tsx";
+import { createPortal } from "react-dom";
 
 // ── Animated terminal lines ───────────────────────────────────────
 const TERMINAL_LINES = [
@@ -392,7 +393,10 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {showRepoModal && <SelectRepository onClose={() => setShowRepoModal(false)} />}
+            {showRepoModal && createPortal(
+                            <SelectRepository onClose={() => setShowRepoModal(false)} />,
+                            document.body
+                        )}
         </main>
     );
 }
