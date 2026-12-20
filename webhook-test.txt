@@ -1,6 +1,0 @@
-CodeSentinel Pull Request Webhook Test
-
-Testing GitHub Pull Request integration with ngrok.
-
-This file is added to verify that CodeSentinel
-can receive and process pull request events.

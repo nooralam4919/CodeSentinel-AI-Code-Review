@@ -40,7 +40,8 @@ const gitLogin = asyncHandler( async (req: Request, res: Response) => {
         const params = new URLSearchParams({
             client_id: clientId,
             redirect_uri: GITHUB_CALLBACK_URL(),
-            scope: "read:user user:email",
+            scope: "repo read:user user:email",
+            // scope: "read:user user:email"
         });
 
         // Create GitHub authorization URL

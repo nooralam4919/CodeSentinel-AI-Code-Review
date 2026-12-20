@@ -16,6 +16,12 @@ const llmCallTogetHumanAns = async(questionForLLM: any, databaseContext: any) =>
             console.log("===============================================================");
             console.log("Status:", response.status);
             const data = await response.json();
+            console.log("LLM response keys:", Object.keys(data));
+            console.log(
+            "LLM answer length:",
+            typeof data.answer === "string" ? data.answer.length : "Not a string"
+            );
+            console.log("LLM finish reason:", data.finish_reason);
             console.log("Response:", data);
             if(!response.ok)
             {
