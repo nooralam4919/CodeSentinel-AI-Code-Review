@@ -1,470 +1,276 @@
+
 import { Request, Response } from "express";
 
 import { ApiError } from "../../../utils/ApiError.js";
 import { asyncHandler } from "../../../utils/asynHandle.js";
-
 import prisma from "../../../lib/prisma.js";
 
-import { generateAccessToken, generateRefreshToken,} from "../../../utils/jwt.js";
-
-
-// BUG FIX: Do NOT read env vars at module top-level.
-// These lines would run before dotenv.config() in index.ts,
-// capturing undefined and never picking up the actual values.
-// Read them inside each function so they're always fresh.
+import {
+    generateAccessToken,
+    generateRefreshToken,
+} from "../../../utils/jwt.js";
 
 const GITHUB_CALLBACK_URL = () =>
-    process.env.GITHUB_CALLBACK_URL || "http://localhost:4000/auth/github/callback";
+    process.env.GITHUB_CALLBACK_URL ||
+    "http://localhost:4000/auth/github/callback";
 
 const FRONTEND_URL = () =>
-    process.env.FRONTEND_URL || "http://localhost:3000";
+    process.env.FRONTEND_URL ||
+    "http://localhost:3000";
 
+const isProduction = process.env.NODE_ENV === "production";
 
 // =====================================================
-// STEP 1  → User clicks "Continue with GitHub"
-// Start GitHub Login
+// STEP 1: Start GitHub Login
 // =====================================================
 
-const gitLogin = asyncHandler( async (req: Request, res: Response) => {
+const gitLogin = asyncHandler(
+    async (req: Request, res: Response) => {
         const clientId = process.env.GITHUB_CLIENT_ID;
 
-        // Check GitHub Client ID
         if (!clientId) {
-            throw new ApiError(
-                500,
-                "GitHub Client ID is missing"
-            );
+            throw new ApiError(500, "GitHub Client ID is missing");
         }
 
-        // Create GitHub parameters
         const params = new URLSearchParams({
             client_id: clientId,
             redirect_uri: GITHUB_CALLBACK_URL(),
             scope: "repo read:user user:email",
-            // scope: "read:user user:email"
         });
 
-        // Create GitHub authorization URL
-        const githubUrl = `https://github.com/login/oauth/authorize?${params.toString()}`;
-
-        // Send browser to GitHub
-        return res.redirect(githubUrl);
+        return res.redirect(
+            `https://github.com/login/oauth/authorize?${params.toString()}`
+        );
     }
 );
 
-
 // =====================================================
-// STEP 2  → Backend creates GitHub authorization URL
-// GitHub Callback
+// STEP 2: GitHub Callback
 // =====================================================
 
-const githubCallback = asyncHandler( async (req: Request, res: Response) => {
-        const clientId     = process.env.GITHUB_CLIENT_ID;
+const githubCallback = asyncHandler(
+    async (req: Request, res: Response) => {
+        const clientId = process.env.GITHUB_CLIENT_ID;
         const clientSecret = process.env.GITHUB_CLIENT_SECRET;
 
-        // Get code from GitHub
         const { code, error } = req.query;
 
-        // User rejected GitHub authorization
         if (error) {
-            return res.redirect(`${FRONTEND_URL()}/login?error=github_denied`);
+            return res.redirect(
+                `${FRONTEND_URL()}/login?error=github_denied`
+            );
         }
 
-        // No code received
-        if (!code) {
-            return res.redirect(`${FRONTEND_URL()}/login?error=no_code`);
+        if (!code || typeof code !== "string") {
+            return res.redirect(
+                `${FRONTEND_URL()}/login?error=no_code`
+            );
         }
 
-        // Convert code to string
-        const githubCode = code.toString();
+        if (!clientId || !clientSecret) {
+            throw new ApiError(
+                500,
+                "GitHub OAuth credentials are missing"
+            );
+        }
 
         // =================================================
-        // STEP 3  → GitHub shows login/authorization page
-        // Exchange code for GitHub access token
+        // STEP 3: Exchange authorization code for token
         // =================================================
 
         const tokenResponse = await fetch(
             "https://github.com/login/oauth/access_token",
             {
                 method: "POST",
-
                 headers: {
-                    "Accept": "application/json",
+                    Accept: "application/json",
                     "Content-Type": "application/json",
                 },
-
                 body: JSON.stringify({
                     client_id: clientId,
                     client_secret: clientSecret,
-                    code: githubCode,
+                    code,
                     redirect_uri: GITHUB_CALLBACK_URL(),
                 }),
             }
         );
 
-
         const tokenData: any = await tokenResponse.json();
 
-
-        // Check token
-        if (!tokenData.access_token) {
-
-            console.log(
-                "GitHub token error:",
-                tokenData
-            );
+        if (!tokenResponse.ok || !tokenData.access_token) {
+            console.error("GitHub token exchange failed:", {
+                status: tokenResponse.status,
+                error: tokenData.error,
+            });
 
             return res.redirect(
                 `${FRONTEND_URL()}/login?error=github_token`
             );
         }
 
-
         const githubAccessToken = tokenData.access_token;
 
+        // =================================================
+        // STEP 4: Get GitHub user
+        // =================================================
 
-        // =================================================
-        // STEP 4
-        // Get GitHub user
-        // =================================================
+        const githubHeaders = {
+            Authorization: `Bearer ${githubAccessToken}`,
+            Accept: "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        };
 
         const githubUserResponse = await fetch(
-                "https://api.github.com/user",
-                {
-                    method: "GET",
-
-                    headers: {
-                        "Authorization":
-                            `Bearer ${githubAccessToken}`,
-
-                        "Accept":
-                            "application/vnd.github+json",
-                    },
-                }
-            );
-
+            "https://api.github.com/user",
+            {
+                headers: githubHeaders,
+            }
+        );
 
         if (!githubUserResponse.ok) {
+            console.error(
+                "GitHub user request failed:",
+                githubUserResponse.status
+            );
+
             return res.redirect(
                 `${FRONTEND_URL()}/login?error=github_user`
             );
         }
 
-
         const githubUser: any = await githubUserResponse.json();
 
+        console.log("GitHub user authenticated:", githubUser.login);
 
-        console.log(
-            "GitHub User:",
-            githubUser
+        // =================================================
+        // STEP 5: Get primary verified email
+        // =================================================
+
+        const emailResponse = await fetch(
+            "https://api.github.com/user/emails",
+            {
+                headers: githubHeaders,
+            }
         );
 
-
-        // =================================================
-        // STEP 5
-        // Get GitHub email
-        // =================================================
-
-        const emailResponse =  await fetch(
-                "https://api.github.com/user/emails",
-                {
-                    method: "GET",
-
-                    headers: {
-                        "Authorization":
-                            `Bearer ${githubAccessToken}`,
-
-                        "Accept":
-                            "application/vnd.github+json",
-                    },
-                }
-            );
-
-
         if (!emailResponse.ok) {
+            console.error(
+                "GitHub email request failed:",
+                emailResponse.status
+            );
 
             return res.redirect(
                 `${FRONTEND_URL()}/login?error=github_email`
             );
         }
 
-
         const emails: any[] = await emailResponse.json();
 
-
-        // Find primary verified email
-        const primaryEmail =
-            emails.find(
-                (email) =>
-                    email.primary === true &&
-                    email.verified === true
-            );
-
+        const primaryEmail = emails.find(
+            (email) =>
+                email.primary === true &&
+                email.verified === true
+        );
 
         if (!primaryEmail) {
+            console.error(
+                "No primary verified GitHub email found."
+            );
 
             return res.redirect(
                 `${FRONTEND_URL()}/login?error=no_email`
             );
         }
 
-
         const email = primaryEmail.email;
 
-
         // =================================================
-        // STEP 6
-        // Find user in PostgreSQL
+        // STEP 6: Find or create user
         // =================================================
 
         let user = await prisma.user.findUnique({
-                where: {
-                    email: email,
-                },
-            });
-
-
-        // =================================================
-        // STEP 7
-        // Create user if doesn't exist
-        // =================================================
+            where: { email },
+        });
 
         if (!user) {
             user = await prisma.user.create({
-                    data: {
-
-                        name:
-                            githubUser.name ||
-                            githubUser.login,
-
-                        email: email,
-
-                        // GitHub users don't have
-                        // a normal password
-                        password: null,
-                    },
-                });
+                data: {
+                    name: githubUser.name || githubUser.login,
+                    email,
+                    password: null,
+                },
+            });
         }
 
-
         // =================================================
-        // STEP 8
-        // Create YOUR JWT
+        // STEP 7: Generate JWT tokens
         // =================================================
 
-        const accessToken =
-            generateAccessToken(
-                user.id,
-                user.email
-            );
+        const accessToken = generateAccessToken(
+            user.id,
+            user.email
+        );
 
-
-        const refreshToken =
-            generateRefreshToken(
-                user.id
-            );
-
-
-
+        const refreshToken = generateRefreshToken(user.id);
 
         // =================================================
-        // STEP 9
-        // Save access token if your DB has this field
+        // STEP 8: Save user and GitHub account
         // =================================================
 
-        await prisma.user.update({
+        await prisma.$transaction([
+            prisma.user.update({
+                where: { id: user.id },
+                data: { accessToken },
+            }),
 
-            where: {
-                id: user.id,
-            },
+            prisma.githubAccount.upsert({
+                where: { userId: user.id },
 
-            data: {
-                accessToken: accessToken,
-            },
+                update: {
+                    githubId: String(githubUser.id),
+                    username: githubUser.login,
+                    accessToken: githubAccessToken,
+                },
+
+                create: {
+                    userId: user.id,
+                    githubId: String(githubUser.id),
+                    username: githubUser.login,
+                    accessToken: githubAccessToken,
+                },
+            }),
+        ]);
+
+        // =================================================
+        // STEP 9: Set authentication cookies
+        // =================================================
+
+        const cookieOptions = {
+            httpOnly: true,
+            secure: isProduction,
+            sameSite: isProduction ? "none" as const : "lax" as const,
+            path: "/",
+        };
+
+        res.cookie("accessToken", accessToken, {
+            ...cookieOptions,
+            maxAge: 24 * 60 * 60 * 1000,
         });
 
-
-        await prisma.githubAccount.upsert({
-        where: {
-            userId: user.id,
-        },
-
-        update: {
-            githubId: String(githubUser.id),
-            username: githubUser.login,
-            accessToken: githubAccessToken,
-        },
-
-        create: {
-            userId: user.id,
-            githubId: String(githubUser.id),
-            username: githubUser.login,
-            accessToken: githubAccessToken,
-        },
-    });
-
+        res.cookie("refreshToken", refreshToken, {
+            ...cookieOptions,
+            maxAge: 10 * 24 * 60 * 60 * 1000,
+        });
 
         // =================================================
-        // STEP 10
-        // Put JWT in cookies
+        // STEP 10: Redirect to frontend
         // =================================================
 
-        res.cookie(
-            "accessToken",
-            accessToken,
-            {
-                httpOnly: true,
-
-                secure:
-                    process.env.NODE_ENV === "production",
-
-                sameSite: "lax",
-
-                maxAge:
-                    24 * 60 * 60 * 1000,
-            }
-        );
-
-
-        res.cookie(
-            "refreshToken",
-            refreshToken,
-            {
-                httpOnly: true,
-
-                secure:
-                    process.env.NODE_ENV === "production",
-
-                sameSite: "lax",
-
-                maxAge:
-                    10 * 24 * 60 * 60 * 1000,
-            }
-        );
-
-
-        // =================================================
-        // STEP 11
-        // Send user back to React
-        // =================================================
-
-        return res.redirect(
-            `${FRONTEND_URL()}/`
-        );
+        return res.redirect(FRONTEND_URL());
     }
 );
-
 
 export {
     gitLogin,
     githubCallback,
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//                                           ┌─────────────────┐
-//                                           │ React Frontend  │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ GET /auth/github
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │   YOUR BACKEND  │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ REDIRECT
-//                                                    ↓
-//                                           ┌──────────────────────────────────┐
-//                                           │ GitHub /login/oauth/authorize    │
-//                                           └────────┬─────────────────────────┘
-//                                                    │
-//                                                    ↓
-//                                                GitHub Login
-//                                                    │
-//                                                    ↓
-//                                                 User Authorizes
-//                                                    │
-//                                                    │ code
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │   YOUR BACKEND  │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ POST /login/oauth/access_token
-//                                                    │
-//                                                    │ client_id
-//                                                    │ client_secret
-//                                                    │ code
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │     GitHub      │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ access_token
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │   YOUR BACKEND  │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ GET /user
-//                                                    │ Bearer access_token
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │     GitHub      │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ user profile
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │   YOUR BACKEND  │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ GET /user/emails
-//                                                    │ Bearer access_token
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │     GitHub      │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ email addresses
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │   YOUR BACKEND  │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ find user
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │   PostgreSQL    │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ user
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │   YOUR BACKEND  │
-//                                           └────────┬────────┘
-//                                                    │
-//                                                    │ Generate YOUR JWT
-//                                                    ↓
-//                                                 JWT Cookie
-//                                                    │
-//                                                    ↓
-//                                           ┌─────────────────┐
-//                                           │ React Frontend  │
-//                                           └─────────────────┘

@@ -40,7 +40,8 @@ export default router;
 
 // const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:3000";
 
-// const GITHUB_CALLBACK_URL = process.env.GITHUB_CALLBACK_URL || "http://localhost:4000/auth/github/callback";
+// const GITHUB_CALLBACK_URL = process.env.GITHUB_CALLBACK_URL || "http://
+// /auth/github/callback";
 
 // /*
 // |--------------------------------------------------------------------------
