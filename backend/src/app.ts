@@ -10,7 +10,7 @@ const allowedOrigins = [
     "http://localhost:5172",
     "http://localhost:5173",
     "http://localhost:3000",
-    "https://codesentinel-frontend-1jj74qkid-nooralam4919s-projects.vercel.app",
+    "https://codesentinel-frontend-edys7wcd4-nooralam4919s-projects.vercel.app",
     "https://codesentinel-frontend-smoky.vercel.app",
 ];
 
