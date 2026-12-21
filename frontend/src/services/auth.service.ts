@@ -1,6 +1,8 @@
+
 import { useDispatch } from "react-redux";
 import { login } from "../store/reducerSlice";
 import { useNavigate } from "react-router-dom";
+import { apiFetch } from "./api";
 
 export function useAuth() {
     const dispatch = useDispatch();
@@ -11,31 +13,17 @@ export function useAuth() {
         email: string,
         password: string
     ) => {
-        const response = await fetch(
-            "http://localhost:4000/api/v1/user/login",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                credentials: "include",
-                body: JSON.stringify({
-                    email,
-                    password,
-                }),
-            }
-        );
-
-        const data = await response.json();
+        const data = await apiFetch("/api/v1/user/login", {
+            method: "POST",
+            body: {
+                email,
+                password,
+            },
+        });
 
         console.log(data);
 
-        if (!response.ok) {
-            throw new Error(data.message || "Login failed");
-        }
-        
         dispatch(login(data.data.user));
-
         navigate("/");
 
         return data;
@@ -47,33 +35,17 @@ export function useAuth() {
         email: string,
         password: string
     ) => {
-        const response = await fetch(
-            "http://localhost:4000/api/v1/user/register",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                credentials: "include",
-                body: JSON.stringify({
-                    name,
-                    email,
-                    password,
-                }),
-            }
-        );
-
-        const data = await response.json();
+        const data = await apiFetch("/api/v1/user/register", {
+            method: "POST",
+            body: {
+                name,
+                email,
+                password,
+            },
+        });
 
         console.log("user is trying to register", data);
 
-        if (!response.ok) {
-            throw new Error(
-                data.message || "Registration failed"
-            );
-        }
-
-        // same as login — dispatch only the user object, not the full response
         dispatch(login(data.data));
 
         navigate("/");

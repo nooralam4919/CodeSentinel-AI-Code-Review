@@ -1,8 +1,12 @@
+
 import { apiFetch } from "./api";
+
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 // Fetch the currently logged-in user's profile.
 export async function getCurrentUser() {
     const data = await apiFetch("/api/v1/user/me", { method: "GET" });
+
     return data.data as {
         id: string;
         name: string;
@@ -19,12 +23,10 @@ export async function uploadUserFile(file: File) {
     const formData = new FormData();
     formData.append("downlodedFile", file);
 
-    const response = await fetch("http://localhost:4000/api/v1/user/upload", {
+    const response = await fetch(`${BASE_URL}/api/v1/user/upload`, {
         method: "POST",
         credentials: "include",
         body: formData,
-        // NOTE: do NOT set Content-Type here — the browser sets it
-        // automatically with the correct multipart boundary.
     });
 
     const data = await response.json();

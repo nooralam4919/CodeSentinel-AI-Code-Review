@@ -1,3 +1,6 @@
+
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+
 const FileUpload = () => {
     const fileToBackend = async (file: File) => {
         const formData = new FormData();
@@ -7,7 +10,7 @@ const FileUpload = () => {
         console.log("FormData file:", formData.get("downlodedFile"));
 
         const response = await fetch(
-            "http://localhost:4000/api/v1/user/upload",
+            `${BASE_URL}/api/v1/user/upload`,
             {
                 method: "POST",
                 credentials: "include",

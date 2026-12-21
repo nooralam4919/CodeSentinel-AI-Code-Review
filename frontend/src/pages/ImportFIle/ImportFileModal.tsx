@@ -11,7 +11,7 @@ type ImportFileModalProps = {
 export default function ImportFileModal({ onClose,}: ImportFileModalProps) {
     const { fileToBackend } = FileUpload();
     
-    const [showScanning, setShowScanning] = useState(false);
+    const [, setShowScanning] = useState(false);
     const [file, setFile] = useState<File | null>(null);
     const [uploading, setUploading] = useState(false);
 

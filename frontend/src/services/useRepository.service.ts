@@ -1,4 +1,6 @@
+
 import { useState } from "react";
+import { apiFetch } from "./api";
 
 export function useRepository() {
     const [repositories, setRepositories] = useState<any[]>([]);
@@ -10,21 +12,9 @@ export function useRepository() {
             setLoading(true);
             setError("");
 
-            const response = await fetch(
-                "http://localhost:4000/api/v1/github/repos",
-                {
-                    method: "GET",
-                    credentials: "include",
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    data.message || "Failed to fetch repositories"
-                );
-            }
+            const data = await apiFetch("/api/v1/github/repos", {
+                method: "GET",
+            });
 
             setRepositories(data.data || data);
 

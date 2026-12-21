@@ -1,7 +1,8 @@
 // Centralised fetch wrapper.
 // All API calls use this so the base URL is set in one place.
 
-const BASE_URL = "http://localhost:4000";
+
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 interface ApiOptions extends RequestInit {
     body?: any;

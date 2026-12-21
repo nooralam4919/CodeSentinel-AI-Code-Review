@@ -1,9 +1,11 @@
+
 import { useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Footer from "./components/layout/Footer";
 import Header from "./components/layout/Header";
 import { useDispatch } from "react-redux";
 import { login, logout } from "./store/reducerSlice";
+import { getCurrentUser } from "./services/user.service";
 
 const AUTH_ROUTES = ["/login", "/register"];
 
@@ -16,21 +18,24 @@ function App() {
     useEffect(() => {
         const checkAuth = async () => {
             try {
-                const response = await fetch(
-                    "http://localhost:4000/api/v1/user/me",
-                    { method: "GET", credentials: "include" }
-                );
-                const data = await response.json();
-                if (!response.ok) throw new Error(data.message || "Not authenticated");
-                dispatch(login(data.data));
-                if (AUTH_ROUTES.includes(location.pathname)) navigate("/");
+                const user = await getCurrentUser();
+
+                dispatch(login(user));
+
+                if (AUTH_ROUTES.includes(location.pathname)) {
+                    navigate("/");
+                }
             } catch {
                 dispatch(logout());
-                if (!AUTH_ROUTES.includes(location.pathname)) navigate("/login");
+
+                if (!AUTH_ROUTES.includes(location.pathname)) {
+                    navigate("/login");
+                }
             } finally {
                 setLoading(false);
             }
         };
+
         checkAuth();
     }, [dispatch, navigate]);
 
