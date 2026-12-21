@@ -1,9 +1,13 @@
+
+const REVIEW_ENGINE_URL =
+    process.env.REVIEW_ENGINE_URL || "http://localhost:9000";
+
 export const EmbeddingService = async (chunks: string[]) => {
     const arrEmbedding = [];
 
     for (const chunk of chunks) {
         const response = await fetch(
-            "http://review-engine:9000/RAG/embedding",
+            `${REVIEW_ENGINE_URL}/RAG/embedding`,
             {
                 method: "POST",
                 headers: {

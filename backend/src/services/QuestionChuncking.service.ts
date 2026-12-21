@@ -1,7 +1,11 @@
+
+const REVIEW_ENGINE_URL =
+    process.env.REVIEW_ENGINE_URL || "http://localhost:9000";
+
 const questionChucking = async (userQuestion: string) => {
     try {
         const response = await fetch(
-            "http://review-engine:9000/questionchunk/analyze-question", // actually is not chuncking its embedding
+            `${REVIEW_ENGINE_URL}/questionchunk/analyze-question`,
             {
                 method: "POST",
                 headers: {
@@ -18,11 +22,12 @@ const questionChucking = async (userQuestion: string) => {
         console.log("Question chunking response:", data);
 
         if (!response.ok) {
-            console.log( "Problem in question chunking:", data );
+            console.log("Problem in question chunking:", data);
+            console.log("Status:", response.status);
 
-            console.log( "Status:", response.status );
-
-            throw new Error( data.message || "Data is not present in question chunking" );
+            throw new Error(
+                data.message || "Data is not present in question chunking"
+            );
         }
 
         return data;
@@ -38,5 +43,5 @@ const questionChucking = async (userQuestion: string) => {
 };
 
 export {
-    questionChucking
+    questionChucking,
 };
