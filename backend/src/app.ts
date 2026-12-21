@@ -4,16 +4,27 @@ import cookieParser from "cookie-parser";
 
 const app = express();
 
+
+const allowedOrigins = [
+    "http://localhost:5172",
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "https://codesentinel-frontend-1jj74qkid-nooralam4919s-projects.vercel.app",
+];
+
 app.use(
-  cors({
-    origin: [
-      "http://localhost:5172",
-      "http://localhost:5173",
-      "http://localhost:3000",
-    ],
-    credentials: true,
-  })
+    cors({
+        origin: (origin, callback) => {
+            if (!origin || allowedOrigins.includes(origin)) {
+                callback(null, true);
+            } else {
+                callback(new Error(`CORS blocked for origin: ${origin}`));
+            }
+        },
+        credentials: true,
+    })
 );
+
 
 // app.use(express.json({ limit: "16kb" })); // data coming in json form frontend it could be anything
 app.use(express.json({
