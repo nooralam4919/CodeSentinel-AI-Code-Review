@@ -3,6 +3,11 @@ import dotenv from "dotenv";
 dotenv.config({ path: "./.env" });
 
 import { app } from "./app.js";
+import path from "path/win32";
+
+dotenv.config({
+    path: path.resolve(process.cwd(), "../.env"),
+});
 
 const PORT = process.env.PORT || 4000;
 

@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "nodemon --legacy-watch --watch src --ext ts --exec tsx src/index.ts",
-    "build": "tsc",
+    "build": "prisma generate && tsc",
     "start": "node dist/index.js"
   },
   "dependencies": {
@@ -31,6 +31,7 @@
     "dotnet": "^1.1.4",
     "express": "^5.2.1",
     "form-data": "^4.0.6",
+    "ioredis": "^6.2.0",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.2.0",
     "pg": "^8.23.0",
