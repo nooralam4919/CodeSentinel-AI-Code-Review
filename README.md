@@ -1,4 +1,4 @@
-# CodeSentinel AI | Agentic Code Intelligence & Review Platform
+# Codexa AI | Agentic Code Intelligence & Review Platform
 
 **An advanced Agentic RAG platform that combines multi-agent orchestration, hybrid code retrieval, and LLM-powered reasoning to deliver contextual repository intelligence and automated code analysis.**
 
