@@ -21,6 +21,8 @@ import DashboardLayout from "./components/layout/DashboardLayout";
 import Features from "./pages/Features/Features";
 import Docs from "./pages/Docs/Docs";
 import ConnectGithub from "./pages/Repository/ConnectGithub";
+import ForgotPassword from "./pages/Auth/ForgotPassword";
+import ResetPassword from "./pages/Auth/ResetPassword";
 
 
 
@@ -99,6 +101,26 @@ const router = createBrowserRouter([
                 element: (
                     <Protection authentication={true}>
                         <ConnectGithub />
+                    </Protection>
+                ),
+            },
+
+            // FORGOT PASSWORD (public)
+            {
+                path: "/forgot-password",
+                element: (
+                    <Protection authentication={false}>
+                        <ForgotPassword />
+                    </Protection>
+                ),
+            },
+
+            // RESET PASSWORD (public — token comes from email link)
+            {
+                path: "/reset-password",
+                element: (
+                    <Protection authentication={false}>
+                        <ResetPassword />
                     </Protection>
                 ),
             },

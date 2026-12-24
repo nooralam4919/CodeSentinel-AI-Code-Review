@@ -25,7 +25,7 @@ app.get("/", (req, res) => {
 
 
 
-import ragRouter from './Router/ragRouter.Router.js';
+import ragRouter from './Router/ragRouter.Router.js'; // for chunkin and embedding
 app.use("/RAG", ragRouter);
 
 import agentRouter from "./Router/Agent.Router.js"
@@ -39,6 +39,7 @@ app.use("/llmcall", llmcallingForHumanMessage);
 
 import multiAgentRouter from "./Router/MultiAgent.Router.js"
 app.use("/multiagent", multiAgentRouter);
+
 
 // Global error handler — catches any unhandled error from controllers
 app.use((err: any, _req: any, res: any, _next: any) => {

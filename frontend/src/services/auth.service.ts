@@ -53,8 +53,28 @@ export function useAuth() {
         return data;
     };
 
+    // Forgot password — sends reset email
+    const forgotPassword = async (email: string) => {
+        const data = await apiFetch("/api/v1/user/forgot-password", {
+            method: "POST",
+            body: { email },
+        });
+        return data;
+    };
+
+    // Reset password — consumes the token from the email link
+    const resetPassword = async (token: string, password: string) => {
+        const data = await apiFetch("/api/v1/user/reset-password", {
+            method: "POST",
+            body: { token, password },
+        });
+        return data;
+    };
+
     return {
         loginUser,
         registerUser,
+        forgotPassword,
+        resetPassword,
     };
 }

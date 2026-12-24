@@ -1140,6 +1140,8 @@ export const UserScalarFieldEnum = {
   githubId: 'githubId',
   githubUsername: 'githubUsername',
   accessToken: 'accessToken',
+  resetToken: 'resetToken',
+  resetTokenExpiry: 'resetTokenExpiry',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

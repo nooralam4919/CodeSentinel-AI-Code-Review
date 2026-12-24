@@ -7,7 +7,7 @@ import { useDispatch } from "react-redux";
 import { login, logout } from "./store/reducerSlice";
 import { getCurrentUser } from "./services/user.service";
 
-const AUTH_ROUTES = ["/login", "/register"];
+const AUTH_ROUTES = ["/login", "/register", "/forgot-password", "/reset-password"];
 
 function App() {
     const dispatch = useDispatch();
