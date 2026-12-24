@@ -29,16 +29,23 @@ export default function ForgotPassword() {
     return (
         <main
             className="cs-page"
-            style={{ background: "var(--bg-base)", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "3.5rem 1.5rem" }}
+            style={{ background: "var(--bg-base)", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "3.5rem 1.5rem", position: "relative", overflow: "hidden" }}
         >
-            <div className="mx-auto w-full max-w-[400px]">
+            {/* Background depth */}
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(255,255,255,0.016) 1px, transparent 1px)", backgroundSize: "28px 28px", pointerEvents: "none" }} />
+            <div aria-hidden="true" style={{ position: "absolute", top: "-20%", left: "50%", transform: "translateX(-50%)", width: "700px", height: "600px", borderRadius: "9999px", background: "radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%)", filter: "blur(80px)", pointerEvents: "none" }} />
+            <div className="relative mx-auto w-full max-w-[400px]">
                 {/* Logo */}
                 <div style={{ display: "flex", alignItems: "center", gap: "0.625rem", marginBottom: "2rem" }}>
-                    <span style={{ background: "var(--blue)", display: "flex", height: "2.25rem", width: "2.25rem", alignItems: "center", justifyContent: "center", borderRadius: "0.5rem", color: "white" }}>
+                    <span style={{
+                        background: "linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)",
+                        boxShadow: "0 0 0 1px rgba(37,99,235,0.5), 0 0 16px rgba(37,99,235,0.2)",
+                        display: "flex", height: "2.25rem", width: "2.25rem", alignItems: "center", justifyContent: "center", borderRadius: "0.5rem",
+                    }}>
                         <ShieldLogo size={16} />
                     </span>
-                    <span style={{ fontSize: "1.0625rem", fontWeight: 600, letterSpacing: "-0.01em", color: "var(--text-primary)" }}>
-                        CodeSentinel
+                    <span style={{ fontSize: "1.0625rem", fontWeight: 700, letterSpacing: "-0.02em", color: "var(--text-primary)" }}>
+                        Code<span style={{ color: "#60a5fa" }}>Sentinel</span>
                     </span>
                 </div>
 

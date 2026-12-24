@@ -52,14 +52,21 @@ export default function Features() {
     const [activeAgent, setActiveAgent] = useState(0);
 
     return (
-        <main className="cs-page" style={{ background: "var(--bg-base)", minHeight: "100vh", color: "var(--text-primary)" }}>
+        <main className="cs-page" style={{ background: "var(--bg-base)", minHeight: "100vh", color: "var(--text-primary)", position: "relative", overflow: "hidden" }}>
+
+            {/* Background depth */}
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+                <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(255,255,255,0.016) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
+                <div style={{ position: "absolute", top: "-15%", left: "50%", transform: "translateX(-50%)", width: "800px", height: "600px", borderRadius: "9999px", background: "radial-gradient(circle, rgba(37,99,235,0.11) 0%, transparent 70%)", filter: "blur(80px)" }} />
+                <div style={{ position: "absolute", bottom: "10%", right: "-5%", width: "500px", height: "500px", borderRadius: "9999px", background: "radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%)", filter: "blur(90px)" }} />
+            </div>
 
             {/* ── Hero ── */}
-            <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "5rem 1.5rem 4rem", textAlign: "center" }}>
+            <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "5rem 1.5rem 4rem", textAlign: "center", position: "relative" }}>
                 <p className="cs-section-label animate-fade-in">Multi-Agent AI Platform</p>
-                <h1 className="animate-fade-in-up stagger-2" style={{ marginTop: "1rem", fontSize: "clamp(2rem,4vw,3rem)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1 }}>
+                <h1 className="animate-fade-in-up stagger-2" style={{ marginTop: "1rem", fontSize: "clamp(2rem,4vw,3rem)", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.1 }}>
                     Six AI agents.<br />
-                    <span style={{ background: "linear-gradient(135deg, var(--blue), var(--violet))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                    <span style={{ background: "linear-gradient(135deg, #60a5fa 0%, #818cf8 50%, #a78bfa 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
                         One complete review.
                     </span>
                 </h1>
@@ -70,7 +77,7 @@ export default function Features() {
             </section>
 
             {/* ── Agent explorer ── */}
-            <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 1.5rem 5rem" }}>
+            <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 1.5rem 5rem", position: "relative" }}>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: "2rem", alignItems: "start" }} className="md:grid-cols-2">
 
                     {/* Agent list */}
@@ -177,23 +184,28 @@ export default function Features() {
             </section>
 
             {/* ── CTA ── */}
-            <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "5rem 1.5rem" }}>
-                <div style={{
-                    borderRadius: "1rem", padding: "3.5rem 2rem", textAlign: "center",
-                    background: "linear-gradient(135deg, rgba(37,99,235,0.1), rgba(139,92,246,0.07))",
-                    border: "1px solid rgba(37,99,235,0.2)",
-                }}>
-                    <h2 style={{ fontSize: "1.75rem", fontWeight: 700, letterSpacing: "-0.02em" }}>Try it on your codebase</h2>
-                    <p style={{ marginTop: "0.875rem", color: "var(--text-secondary)", maxWidth: "400px", margin: "0.875rem auto 0", lineHeight: 1.7 }}>
-                        Free to use. No credit card. Connect GitHub and scan any repo in under 2 minutes.
-                    </p>
-                    <div style={{ marginTop: "2rem", display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
-                        <Link to="/register" className="cs-btn-primary" style={{ fontSize: "0.9375rem", padding: "0.75rem 1.5rem" }}>
-                            Get Started Free
-                        </Link>
-                        <Link to="/docs" className="cs-btn-secondary" style={{ fontSize: "0.9375rem", padding: "0.75rem 1.5rem" }}>
-                            Read the Docs
-                        </Link>
+            <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "5rem 1.5rem", position: "relative" }}>
+                <div
+                    className="cs-cta-block"
+                    style={{
+                        borderRadius: "1.125rem", padding: "3.5rem 2rem", textAlign: "center",
+                        position: "relative", overflow: "hidden",
+                    }}
+                >
+                    <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(255,255,255,0.013) 1px, transparent 1px)", backgroundSize: "24px 24px" }} aria-hidden="true" />
+                    <div style={{ position: "relative" }}>
+                        <h2 style={{ fontSize: "1.75rem", fontWeight: 800, letterSpacing: "-0.03em" }}>Try it on your codebase</h2>
+                        <p style={{ marginTop: "0.875rem", color: "var(--text-secondary)", maxWidth: "400px", margin: "0.875rem auto 0", lineHeight: 1.7 }}>
+                            Free to use. No credit card. Connect GitHub and scan any repo in under 2 minutes.
+                        </p>
+                        <div style={{ marginTop: "2rem", display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
+                            <Link to="/register" className="cs-btn-primary" style={{ fontSize: "0.9375rem", padding: "0.75rem 1.5rem" }}>
+                                Get Started Free
+                            </Link>
+                            <Link to="/docs" className="cs-btn-secondary" style={{ fontSize: "0.9375rem", padding: "0.75rem 1.5rem" }}>
+                                Read the Docs
+                            </Link>
+                        </div>
                     </div>
                 </div>
             </section>

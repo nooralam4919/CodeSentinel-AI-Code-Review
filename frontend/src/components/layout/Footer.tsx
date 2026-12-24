@@ -3,14 +3,27 @@ export default function Footer() {
         <footer
             style={{
                 background: "var(--bg-base)",
-                borderTop: "1px solid var(--border-subtle)",
+                borderTop: "1px solid rgba(42,45,56,0.6)",
+                position: "relative",
+                overflow: "hidden",
             }}
             className="px-6 py-5"
         >
-            <div className="mx-auto flex max-w-7xl items-center justify-between">
-                <p style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}>
-                    © 2026 CodeSentinel. All rights reserved.
-                </p>
+            {/* Subtle bottom glow */}
+            <div
+                aria-hidden="true"
+                style={{
+                    position: "absolute",
+                    inset: 0,
+                    background: "radial-gradient(ellipse 60% 100% at 50% 100%, rgba(37,99,235,0.04) 0%, transparent 70%)",
+                    pointerEvents: "none",
+                }}
+            />
+            <div className="relative mx-auto flex max-w-7xl items-center justify-between">
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                    <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>© 2026</span>
+                    <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--text-disabled)" }}>CodeSentinel</span>
+                </div>
                 <div className="flex gap-5">
                     {["Privacy", "Terms"].map((t) => (
                         <a

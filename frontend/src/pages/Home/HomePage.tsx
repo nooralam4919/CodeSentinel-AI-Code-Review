@@ -25,22 +25,12 @@ function AnimatedTerminal() {
     }, []);
 
     return (
-        <div style={{
-            overflow: "hidden", borderRadius: "0.875rem",
-            border: "1px solid var(--border)",
-            background: "var(--bg-card)",
-            boxShadow: "0 32px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03)",
-        }}>
+        <div className="cs-terminal">
             {/* Title bar */}
-            <div style={{
-                display: "flex", alignItems: "center", justifyContent: "space-between",
-                borderBottom: "1px solid var(--border-subtle)",
-                padding: "0.75rem 1.25rem",
-                background: "rgba(255,255,255,0.02)",
-            }}>
+            <div className="cs-terminal-bar">
                 <div style={{ display: "flex", gap: "0.4rem" }}>
                     {["#ef6461","#f2b84b","#4fb286"].map((c) => (
-                        <span key={c} style={{ width: "0.625rem", height: "0.625rem", borderRadius: "9999px", background: c, opacity: 0.8 }} />
+                        <span key={c} style={{ width: "0.625rem", height: "0.625rem", borderRadius: "9999px", background: c, opacity: 0.85 }} />
                     ))}
                 </div>
                 <span style={{ fontFamily: "monospace", fontSize: "0.6875rem", color: "var(--text-muted)" }}>
@@ -140,10 +130,10 @@ const FEATURES = [
 ];
 
 const STATS = [
-    { value: "10k+",  label: "Developers",    color: "var(--text-blue)"    },
-    { value: "2.4M+", label: "Scans run",      color: "var(--text-violet)"  },
-    { value: "98%",   label: "Detection rate", color: "var(--text-success)" },
-    { value: "<2min", label: "Avg. scan time", color: "var(--text-warning)" },
+    { value: "10+",   label: "Agent types",     color: "var(--text-blue)"    },
+    { value: "2.4M+", label: "Files analyzed",   color: "var(--text-violet)"  },
+    { value: "98%",   label: "Detection rate",   color: "var(--text-success)" },
+    { value: "<2min", label: "Avg. scan time",   color: "var(--text-warning)" },
 ];
 
 export default function HomePage() {
@@ -155,13 +145,33 @@ export default function HomePage() {
 
             {/* ── Background ── */}
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+                {/* Deep space base */}
                 <div style={{
                     position: "absolute", inset: 0,
-                    backgroundImage: "radial-gradient(rgba(255,255,255,0.018) 1px, transparent 1px)",
+                    backgroundImage: "radial-gradient(rgba(255,255,255,0.016) 1px, transparent 1px)",
                     backgroundSize: "28px 28px",
                 }} />
-                <div style={{ position: "absolute", top: "-20%", left: "50%", transform: "translateX(-50%)", width: "70%", height: "70%", borderRadius: "9999px", background: "rgba(37,99,235,0.05)", filter: "blur(120px)", animation: "glow-pulse 4s ease-in-out infinite" }} />
-                <div style={{ position: "absolute", bottom: "0%", right: "-10%", width: "40%", height: "40%", borderRadius: "9999px", background: "rgba(139,92,246,0.04)", filter: "blur(100px)" }} />
+                {/* Primary blue glow — top center */}
+                <div style={{
+                    position: "absolute", top: "-18%", left: "50%", transform: "translateX(-50%)",
+                    width: "900px", height: "700px", borderRadius: "9999px",
+                    background: "radial-gradient(circle, rgba(37,99,235,0.14) 0%, rgba(37,99,235,0) 70%)",
+                    filter: "blur(80px)", animation: "glow-pulse 5s ease-in-out infinite",
+                }} />
+                {/* Violet glow — bottom right */}
+                <div style={{
+                    position: "absolute", bottom: "-5%", right: "-8%",
+                    width: "600px", height: "600px", borderRadius: "9999px",
+                    background: "radial-gradient(circle, rgba(139,92,246,0.09) 0%, rgba(139,92,246,0) 70%)",
+                    filter: "blur(100px)",
+                }} />
+                {/* Faint indigo accent — mid-left */}
+                <div style={{
+                    position: "absolute", top: "40%", left: "-5%",
+                    width: "400px", height: "400px", borderRadius: "9999px",
+                    background: "radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%)",
+                    filter: "blur(80px)",
+                }} />
             </div>
 
             {/* ══ HERO ══════════════════════════════════════════════ */}
@@ -173,10 +183,11 @@ export default function HomePage() {
                         className="animate-fade-in stagger-1"
                         style={{
                             display: "inline-flex", alignItems: "center", gap: "0.5rem",
-                            background: "var(--blue-soft)", border: "1px solid rgba(37,99,235,0.25)",
+                            background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.22)",
                             borderRadius: "9999px", padding: "0.375rem 1rem",
                             fontSize: "0.75rem", fontWeight: 500, color: "var(--text-blue)",
                             marginBottom: "2rem", cursor: "default",
+                            backdropFilter: "blur(8px)",
                         }}
                     >
                         <span style={{ position: "relative", width: "0.5rem", height: "0.5rem", flexShrink: 0 }}>
@@ -190,15 +201,15 @@ export default function HomePage() {
                     <h1
                         className="animate-fade-in-up stagger-2"
                         style={{
-                            fontSize: "clamp(2.5rem,5.5vw,4rem)", fontWeight: 700,
-                            lineHeight: 1.08, letterSpacing: "-0.035em",
+                            fontSize: "clamp(2.5rem,5.5vw,4rem)", fontWeight: 800,
+                            lineHeight: 1.07, letterSpacing: "-0.04em",
                             color: "var(--text-primary)",
                         }}
                     >
                         Secure your code
                         <br />
                         <span style={{
-                            background: "linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%)",
+                            background: "linear-gradient(135deg, #60a5fa 0%, #818cf8 50%, #a78bfa 100%)",
                             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
                             backgroundClip: "text",
                         }}>
@@ -256,15 +267,43 @@ export default function HomePage() {
                 <div className="animate-fade-in-up stagger-5" style={{ maxWidth: "640px", margin: "3.5rem auto 0" }}>
                     <AnimatedTerminal />
                 </div>
+
+                {/* Hero image — logo/badge below terminal */}
+                <div
+                    className="animate-fade-in stagger-6"
+                    style={{ display: "flex", justifyContent: "center", marginTop: "3rem", gap: "1.5rem", flexWrap: "wrap", alignItems: "center" }}
+                >
+                    {[
+                        { label: "SAST", color: "var(--text-danger)", bg: "rgba(239,68,68,0.08)", border: "rgba(239,68,68,0.2)" },
+                        { label: "Secrets", color: "var(--text-violet)", bg: "rgba(139,92,246,0.08)", border: "rgba(139,92,246,0.2)" },
+                        { label: "Dependencies", color: "var(--text-warning)", bg: "rgba(245,158,11,0.08)", border: "rgba(245,158,11,0.2)" },
+                        { label: "AI Review", color: "var(--text-blue)", bg: "rgba(37,99,235,0.08)", border: "rgba(37,99,235,0.2)" },
+                        { label: "Coverage", color: "var(--text-success)", bg: "rgba(16,185,129,0.08)", border: "rgba(16,185,129,0.2)" },
+                    ].map(({ label, color, bg, border }) => (
+                        <span key={label} style={{
+                            padding: "0.3rem 0.85rem", borderRadius: "9999px",
+                            border: `1px solid ${border}`,
+                            background: bg,
+                            fontSize: "0.75rem", fontWeight: 500,
+                            color, letterSpacing: "0.01em",
+                        }}>
+                            {label}
+                        </span>
+                    ))}
+                </div>
             </section>
 
             {/* ══ STATS ═════════════════════════════════════════════ */}
-            <section style={{ borderTop: "1px solid var(--border-subtle)", borderBottom: "1px solid var(--border-subtle)", background: "var(--bg-secondary)" }}>
+            <section style={{
+                borderTop: "1px solid rgba(42,45,56,0.6)",
+                borderBottom: "1px solid rgba(42,45,56,0.6)",
+                background: "radial-gradient(ellipse 100% 100% at 50% 50%, rgba(37,99,235,0.04) 0%, transparent 70%), var(--bg-secondary)",
+            }}>
                 <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "2.5rem 1.5rem" }}>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "2rem" }} className="lg:grid-cols-4">
                         {STATS.map(({ value, label, color }, i) => (
                             <div key={label} className={`animate-fade-in-up stagger-${i + 1}`} style={{ textAlign: "center" }}>
-                                <p style={{ fontSize: "2.25rem", fontWeight: 700, letterSpacing: "-0.03em", color }}>{value}</p>
+                                <p style={{ fontSize: "2.25rem", fontWeight: 800, letterSpacing: "-0.04em", color }}>{value}</p>
                                 <p style={{ marginTop: "0.25rem", fontSize: "0.875rem", color: "var(--text-muted)" }}>{label}</p>
                             </div>
                         ))}
@@ -288,7 +327,7 @@ export default function HomePage() {
                     {FEATURES.map((f, i) => (
                         <div
                             key={f.title}
-                            className={`cs-card animate-fade-in-up stagger-${Math.min(i + 1, 6)}`}
+                            className={`cs-card cs-card-shimmer animate-fade-in-up stagger-${Math.min(i + 1, 6)}`}
                             style={{ padding: "1.5rem" }}
                         >
                             <div style={{
@@ -356,16 +395,17 @@ export default function HomePage() {
 
             {/* ══ CTA ═══════════════════════════════════════════════ */}
             <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "5rem 1.5rem" }}>
-                <div style={{
-                    borderRadius: "1rem", padding: "4rem 2rem", textAlign: "center",
-                    background: "linear-gradient(135deg, rgba(37,99,235,0.12) 0%, rgba(139,92,246,0.08) 100%)",
-                    border: "1px solid rgba(37,99,235,0.2)",
-                    position: "relative", overflow: "hidden",
-                }}>
-                    <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(255,255,255,0.015) 1px, transparent 1px)", backgroundSize: "24px 24px" }} aria-hidden="true" />
+                <div
+                    className="cs-cta-block"
+                    style={{
+                        borderRadius: "1.125rem", padding: "4rem 2rem", textAlign: "center",
+                        position: "relative", overflow: "hidden",
+                    }}
+                >
+                    <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(255,255,255,0.013) 1px, transparent 1px)", backgroundSize: "24px 24px" }} aria-hidden="true" />
                     <div style={{ position: "relative" }}>
                         <p className="cs-section-label">Start today</p>
-                        <h2 style={{ marginTop: "1rem", fontSize: "2rem", fontWeight: 700, letterSpacing: "-0.025em", color: "var(--text-primary)" }}>
+                        <h2 style={{ marginTop: "1rem", fontSize: "2rem", fontWeight: 800, letterSpacing: "-0.035em", color: "var(--text-primary)" }}>
                             Find vulnerabilities before attackers do.
                         </h2>
                         <p style={{ margin: "1rem auto 0", maxWidth: "440px", fontSize: "1rem", lineHeight: 1.7, color: "var(--text-secondary)" }}>

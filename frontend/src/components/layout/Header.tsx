@@ -7,10 +7,21 @@ import SelectRepository from "../../pages/Repository/RepositoryDetails";
 
 export function ShieldLogo({ size = 16 }: { size?: number }) {
     return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-            <path d="m9 12 2 2 4-4" />
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+                d="M12 2L4 5.5V11c0 5.25 3.5 9.74 8 11 4.5-1.26 8-5.75 8-11V5.5L12 2Z"
+                fill="rgba(255,255,255,0.15)"
+                stroke="rgba(255,255,255,0.9)"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+            />
+            <path
+                d="M9 12l2 2 4-4"
+                stroke="rgba(255,255,255,0.95)"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
         </svg>
     );
 }
@@ -34,10 +45,11 @@ export default function Header() {
     return (
         <header
             style={{
-                background: "rgba(15,17,21,0.92)",
-                borderBottom: "1px solid var(--border-subtle)",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
+                background: "rgba(5, 6, 10, 0.88)",
+                borderBottom: "1px solid rgba(42, 45, 56, 0.7)",
+                backdropFilter: "blur(16px) saturate(160%)",
+                WebkitBackdropFilter: "blur(16px) saturate(160%)",
+                boxShadow: "0 1px 0 rgba(255,255,255,0.03), 0 4px 24px rgba(0,0,0,0.3)",
                 position: "sticky",
                 top: 0,
                 zIndex: 50,
@@ -49,15 +61,18 @@ export default function Header() {
                 {/* Logo */}
                 <Link to="/" className="flex shrink-0 items-center gap-2.5">
                     <span
-                        style={{ background: "var(--blue)" }}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg text-white"
+                        style={{
+                            background: "linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)",
+                            boxShadow: "0 0 0 1px rgba(37,99,235,0.5), 0 0 16px rgba(37,99,235,0.25), 0 2px 6px rgba(0,0,0,0.4)",
+                        }}
+                        className="flex h-8 w-8 items-center justify-center rounded-lg"
                     >
-                        <ShieldLogo size={14} />
+                        <ShieldLogo size={15} />
                     </span>
                     <span
-                        style={{ color: "var(--text-primary)", fontSize: "0.9375rem", fontWeight: 600, letterSpacing: "-0.01em" }}
+                        style={{ color: "var(--text-primary)", fontSize: "0.9375rem", fontWeight: 700, letterSpacing: "-0.02em" }}
                     >
-                        CodeSentinel
+                        Code<span style={{ color: "#60a5fa" }}>Sentinel</span>
                     </span>
                 </Link>
 
@@ -170,7 +185,7 @@ export default function Header() {
             {/* Mobile menu */}
             {menuOpen && (
                 <div
-                    style={{ background: "var(--bg-base)", borderTop: "1px solid var(--border-subtle)" }}
+                    style={{ background: "rgba(5,6,10,0.98)", borderTop: "1px solid rgba(42,45,56,0.7)", backdropFilter: "blur(16px)" }}
                     className="px-5 pb-5 pt-3 lg:hidden"
                 >
                     <ul className="mb-4 space-y-0.5">

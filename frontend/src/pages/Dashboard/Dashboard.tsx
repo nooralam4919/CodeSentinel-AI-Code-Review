@@ -27,8 +27,13 @@ export default function Dashboard() {
     const [showRepo, setShowRepo] = useState(false);
 
     return (
-        <main className="cs-page" style={{ background: "var(--bg-base)", minHeight: "100vh", color: "var(--text-primary)" }}>
-            <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "2.5rem 1.5rem 5rem" }}>
+        <main className="cs-page" style={{ background: "var(--bg-base)", minHeight: "100vh", color: "var(--text-primary)", position: "relative" }}>
+            {/* Atmospheric background */}
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
+                <div style={{ position: "absolute", top: "-10%", left: "50%", transform: "translateX(-50%)", width: "800px", height: "600px", borderRadius: "9999px", background: "radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%)", filter: "blur(80px)" }} />
+                <div style={{ position: "absolute", bottom: "0", right: "-10%", width: "500px", height: "500px", borderRadius: "9999px", background: "radial-gradient(circle, rgba(139,92,246,0.05) 0%, transparent 70%)", filter: "blur(100px)" }} />
+            </div>
+            <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "2.5rem 1.5rem 5rem", position: "relative" }}>
 
                 {/* ── Top bar ── */}
                 <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem", marginBottom: "2.5rem" }}>
