@@ -17,7 +17,7 @@ CodeSentinel is a multi-agent code intelligence system built using **TypeScript,
 
 **Manual code reviews are time-consuming, difficult to scale, and often fragmented across multiple tools. Generic AI tools can also lack repository-level context, resulting in incomplete or less relevant code analysis.**
 
-**Codexa tackles these challenges by combining hybrid code retrieval with specialized AI agents to automate code review, security analysis, dependency assessment, testing analysis, and repository understanding—all within a unified workflow.**
+**CodeSentinel tackles these challenges by combining hybrid code retrieval with specialized AI agents to automate code review, security analysis, dependency assessment, testing analysis, and repository understanding—all within a unified workflow.**
 
 ## Core Capabilities
 
